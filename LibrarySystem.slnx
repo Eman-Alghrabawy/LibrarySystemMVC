@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LibrarySystem.BLL/LibrarySystem.BLL.csproj" Id="b3034bbd-fa92-4d69-817c-e39aba79ffc9" />
+  <Project Path="LibrarySystem.DAL/LibrarySystem.DAL.csproj" Id="40a155da-bd36-4419-b3f0-a6fb23071052" />
+  <Project Path="LibrarySystem.PL/LibrarySystem.PL.csproj" />
+</Solution>

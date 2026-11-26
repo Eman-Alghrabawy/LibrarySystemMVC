@@ -1,0 +1,26 @@
+@model LoanViewModel
+
+<div class="form-group">
+    <label asp-for="Book"></label>
+    <select class="form-control" asp-items="ViewBag.Books" asp-for="BookId">
+        <option class="text-center" value="@null">-- Select Book --</option>
+    </select>
+    <span class="text-danger" asp-validation-for="BookId"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Borrower"></label>
+    <select class="form-control" asp-items="ViewBag.Borrowers" asp-for="BorrowerId">
+        <option class="text-center" value="@null">-- Select Borrower --</option>
+    </select>
+    <span class="text-danger" asp-validation-for="BorrowerId"></span>
+</div>
+<div class="form-group">
+    <label asp-for="LoanDate"></label>
+    <input class="form-control" asp-for="LoanDate" />
+    <span class="text-danger" asp-validation-for="LoanDate"></span>
+</div>
+<div class="form-group">
+    <label asp-for="ReturnDate"></label>
+    <input class="form-control" asp-for="ReturnDate" />
+    <span class="text-danger" asp-validation-for="ReturnDate"></span>
+</div>

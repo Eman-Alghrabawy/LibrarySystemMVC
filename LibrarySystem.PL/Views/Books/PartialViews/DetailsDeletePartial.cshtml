@@ -1,0 +1,14 @@
+@model BookViewModel
+
+<div class="form-group">
+    <label asp-for="Title"></label>
+    <input readonly class="form-control" asp-for="Title" />
+</div>
+<div class="form-group">
+    <label asp-for="ISBN"></label>
+    <input readonly class="form-control" asp-for="ISBN" />
+</div>
+<div class="form-group">
+    <label asp-for="Author"></label>
+    <input readonly class="form-control" value="@Model.Author?.Name" />
+</div>

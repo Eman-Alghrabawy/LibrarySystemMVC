@@ -1,0 +1,40 @@
+@model LoanViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit Loan</h1>
+
+<form method="post" asp-action="Edit" asp-route-bookId="@Model.BookId" asp-route-borrowerId="@Model.BorrowerId">
+
+    <input hidden asp-for="BookId" />
+    <input hidden asp-for="BorrowerId" />
+
+    <div class="form-group">
+        <label asp-for="Book"></label>
+        <input readonly class="form-control" asp-for="BookTitle" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Borrower"></label>
+        <input readonly class="form-control" asp-for="BorrowerName" />
+    </div>
+    <div class="form-group">
+        <label asp-for="LoanDate"></label>
+        <input class="form-control" asp-for="LoanDate" />
+        <span class="text-danger" asp-validation-for="LoanDate"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ReturnDate"></label>
+        <input class="form-control" asp-for="ReturnDate" />
+        <span class="text-danger" asp-validation-for="ReturnDate"></span>
+    </div>
+
+    <div class="mt-3">
+        <button class="btn btn-warning" type="submit">Edit</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

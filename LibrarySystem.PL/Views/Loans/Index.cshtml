@@ -1,0 +1,70 @@
+@model PaginatedList<LoanViewModel>
+@{
+    ViewData["Title"] = "Loans Page";
+}
+
+<a asp-action="Create" class="btn btn-outline-primary m-3">Create New Loan</a>
+
+<div class="mt-2">
+    <form asp-action="Index" method="get" class="row offset-2">
+        <div class="col-10">
+            <input class="form-control" placeholder="Book's Title or Borrower's Name" name="searchValue" value="@Context.Request.Query["searchValue"]" />
+        </div>
+        <div class="col-2">
+            <input type="submit" class="btn btn-info" value="Search" />
+        </div>
+    </form>
+</div>
+
+@if (Model.Any())
+{
+    <table class="table table-striped table-hover mt-3">
+        <thead>
+            <tr>
+                <td>Book</td>
+                <td>Borrower</td>
+                <td>Loan Date</td>
+                <td>Return Date</td>
+
+                <td>Details</td>
+                <td>Edit</td>
+                <td>Delete</td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowerName</td>
+                    <td>@loan.LoanDate</td>
+                    <td>@(loan.ReturnDate?.ToString() ?? "Not returned yet")</td>
+
+                    <td><a asp-action="Details" asp-route-bookId="@loan.BookId" asp-route-borrowerId="@loan.BorrowerId" class="btn btn-outline-success"><i class="fas fa-eye"></i> Details</a></td>
+                    <td><a asp-action="Edit" asp-route-bookId="@loan.BookId" asp-route-borrowerId="@loan.BorrowerId" class="btn btn-outline-warning"><i class="fas fa-edit"></i> Edit</a></td>
+                    <td><a asp-action="Delete" asp-route-bookId="@loan.BookId" asp-route-borrowerId="@loan.BorrowerId" class="btn btn-outline-danger"><i class="fas fa-trash"></i> Delete</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav aria-label="Loan Pages">
+        <ul class="pagination">
+            <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-searchValue="@Context.Request.Query["searchValue"]" asp-route-pageIndex="@(Model.PageIndex - 1)">Previous</a>
+            </li>
+            <li class="page-item disabled">
+                <span class="page-link">Page @Model.PageIndex of @Model.TotalPages</span>
+            </li>
+            <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-searchValue="@Context.Request.Query["searchValue"]" asp-route-pageIndex="@(Model.PageIndex + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
+else
+{
+    <div class="alert alert-warning mt-5">
+        <h2>No Loans</h2>
+    </div>
+}
